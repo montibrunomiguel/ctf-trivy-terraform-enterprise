@@ -202,8 +202,6 @@ resource "aws_db_instance" "app_database" {
   db_subnet_group_name   = aws_db_subnet_group.rds_subnet_group.name
   vpc_security_group_ids = [aws_security_group.db_sg.id]
   skip_final_snapshot    = true
-
-  password               = "FLAG{tr1vy_d3t3ct3d_0p3n_ssh_and_3xp0s3d_t0k3n}"
 }
 
 # ==========================================

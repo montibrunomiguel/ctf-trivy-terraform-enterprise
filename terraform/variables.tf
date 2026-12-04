@@ -1,6 +1,6 @@
 variable "aws_region" {
   type        = string
-  description = "Regiao principal da AWS para deploy da infraestrutura"
+  description = "Regiao principal da AWS para deploy da infraestrutura - teste"
   default     = "us-east-1"
 }
 
