@@ -3,7 +3,7 @@ name: Terraform Secure Pipeline
 on:
   push:
     branches:
-      - master
+      - main
 
 # Obrigatório se for usar a Role OIDC (Recomendado para evitar o erro 254)
 permissions:
@@ -32,8 +32,8 @@ jobs:
       - name: Scan com Trivy (IaC e Secrets)
         uses: aquasecurity/trivy-action@master
         with:
-          scan-type: "fs"             # Usa o scanner de Filesystem
-          scan-ref: "./terraform"      # Aponta para a pasta do Terraform
+          scan-type: "fs" # Usa o scanner de Filesystem
+          scan-ref: "./terraform" # Aponta para a pasta do Terraform
           scanners: "misconfig,secret" # Habilita varredura de IaC e de Segredos simultaneamente
           severity: "CRITICAL,HIGH"
           exit-code: "1" # Vai quebrar a esteira se o S3 estiver vulnerável (mude para "0" se quiser apenas testar o Apply mesmo com erro)
